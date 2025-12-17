@@ -34,7 +34,10 @@ namespace Lorincz_Denisa_Lab2.Controllers
             }
 
             var author = await _context.Author
+                .Include(a => a.Books)
+                .ThenInclude(b => b.Genre)
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (author == null)
             {
                 return NotFound();
@@ -42,6 +45,7 @@ namespace Lorincz_Denisa_Lab2.Controllers
 
             return View(author);
         }
+
 
         // GET: Authors/Create
         public IActionResult Create()
